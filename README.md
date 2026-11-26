@@ -60,6 +60,7 @@ It does less than the data quality frameworks below, on purpose. Pick by what yo
 | **pyspark-contracts** | You want schema and row-level rules as code, checked at function boundaries in PySpark jobs, with nothing extra to install or run. |
 | [Pandera](https://pandera.readthedocs.io/) | You also validate pandas or polars DataFrames, or need statistical and hypothesis checks. |
 | [Great Expectations](https://greatexpectations.io/) | You want a data quality platform: expectation suites managed as configuration, Data Docs reports, and checkpoints across many datasets. |
+| [Soda](https://docs.soda.io) | You want data contracts written in YAML, run across many data sources, with a cloud dashboard, scheduling, and monitoring — and are fine with some features being paid. |
 | [PyDeequ](https://github.com/awslabs/python-deequ) | You want metrics tracked over time, anomaly detection, or suggested constraints, and can put the Deequ JAR matching your Spark version on the classpath. |
 | [AWS Glue Data Quality](https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html) | You run on AWS Glue and want managed rulesets with CloudWatch metrics and console integration. It complements contracts rather than replacing them; you can use both. |
 
