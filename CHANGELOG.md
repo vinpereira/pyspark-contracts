@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.13.2] - 2026-12-27
+
+### Fixed
+- **`validate()` and `split()` can be called on the class.** `MyContract.validate(df)` raised
+  `TypeError: _ValidationMixin.validate() missing 1 required positional argument: 'df'`, while
+  `to_dict()`, `describe()` and `empty_df()` already worked on the class. A `Contract` holds no
+  state, so a class call now runs on a fresh instance and is the same as
+  `MyContract().validate(df)`. Instance calls, `super().validate(df)` and explicit
+  `Contract.validate(self, df)` calls behave as before. `ContractSchema`, which needs arguments
+  to build, raises a `TypeError` that says to call the method on an instance.
+
 ## [0.13.1] - 2026-11-14
 
 Hardening before v1.0.0, plus a fix for window functions in conditions.
