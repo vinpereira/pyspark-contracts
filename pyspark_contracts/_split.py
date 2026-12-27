@@ -8,6 +8,7 @@ from pyspark.sql import Column, DataFrame, Window
 from pyspark.sql import functions as F
 from pyspark.sql.types import StringType, StructField, StructType
 
+from pyspark_contracts._class_call import callable_on_class
 from pyspark_contracts._depth import ValidationDepth
 from pyspark_contracts._quality_checks import _quote, _RowRule
 from pyspark_contracts._report import ContractViolationError, Severity, ViolationReport
@@ -52,6 +53,7 @@ def _violation(rule: _RowRule) -> Column:
 
 
 class _SplitMixin:
+    @callable_on_class
     def split(self, df: DataFrame, *, errors_column: str = "_violations", **kwargs) -> SplitResult:
         """Separates the rows that pass this contract's row-level rules from those that don't,
         so a job can quarantine the bad ones and carry on with the rest.

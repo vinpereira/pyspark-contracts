@@ -66,8 +66,10 @@ class Contract(
     ...     vin = Field(StringType(), nullable=False, min_length=17, max_length=17)
     ...     odometer_start = Field(FloatType(), nullable=False, min_value=0)
 
-    Then call :meth:`~pyspark_contracts._validation._ValidationMixin.validate` on an
-    instance to check a DataFrame against it. Subclasses also inherit fields and
+    Then call :meth:`~pyspark_contracts._validation._ValidationMixin.validate` to check
+    a DataFrame against it, on an instance or on the class itself
+    (``OdometerContract.validate(df)``); a contract holds no state, so both are the
+    same. Subclasses also inherit fields and
     ``@check`` methods declared on their base ``Contract`` classes — a subclass can
     override an inherited field or check by redeclaring it under the same name.
 

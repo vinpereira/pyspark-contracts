@@ -4,6 +4,7 @@ from collections.abc import Sequence
 
 from pyspark.sql import DataFrame
 
+from pyspark_contracts._class_call import callable_on_class
 from pyspark_contracts._depth import ValidationDepth
 from pyspark_contracts._logging import get_logger
 from pyspark_contracts._report import (
@@ -30,6 +31,7 @@ class _ValidationMixin:
     def _report_name(self) -> str:
         return type(self).__name__
 
+    @callable_on_class
     def validate(
         self,
         df: DataFrame,

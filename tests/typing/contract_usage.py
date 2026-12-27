@@ -14,6 +14,7 @@ from pyspark_contracts import (
     ValidationDepth,
     Violation,
     ViolationKind,
+    ViolationReport,
     check,
 )
 
@@ -50,6 +51,12 @@ def run(spark: SparkSession, df: DataFrame) -> None:
     valid, rejected = result
     valid.count()
     rejected.count()
+
+    # validate() and split() can be called on the class too.
+    on_class: ViolationReport = OdometerContract.validate(df, mode="soft", max_per_day=2)
+    print(on_class.row_count)
+    valid2, rejected2 = OdometerContract.split(df, errors_column="dq")
+    valid2.count()
 
     OdometerContract.empty_df(spark).printSchema()
     reloaded = ContractSchema.from_dict(OdometerContract.to_dict())

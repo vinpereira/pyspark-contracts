@@ -47,6 +47,9 @@ if report:
     print(f"{len(report.violations)} violation(s) found")
 ```
 
+A contract holds no state, so `validate()` and `split()` also work on the class:
+`OdometerContract.validate(df)` is the same as `OdometerContract().validate(df)`.
+
 ## Why pyspark-contracts
 
 A contract is a Python class that lives next to the pipeline code, gets enforced on the
