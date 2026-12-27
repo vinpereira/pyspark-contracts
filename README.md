@@ -376,6 +376,8 @@ Each entry is a `struct<kind, column, check, constraint>`: `column` is null for
 - **Only errors reject rows.** A rule with `severity="warn"` never takes a row out of `valid`.
   `max_failure_pct` is ignored — it's a judgment about the whole DataFrame, which would need a
   count; use `validate()` for tolerances.
+- **Every row of a duplicate group is rejected.** `unique` and `unique_together` don't pick a
+  winner, so no copy ends up in `valid`. To keep one, [deduplicate first](#keeping-one-row-per-duplicate).
 - **Checks that return a condition count; checks that return a DataFrame don't.** A condition is
   per row, so an error-level one rejects rows like any field rule. A DataFrame of failing rows
   can't be attributed back to the input, so those checks aren't evaluated and `split()` emits a
@@ -388,6 +390,30 @@ Each entry is a `struct<kind, column, check, constraint>`: `column` is null for
   rule adds a shuffle.
 
 Call `validate(df, mode="soft")` as well when you want the report and the log line.
+
+### Keeping one row per duplicate
+
+Which copy to keep is a decision about your data, so the contract doesn't make it. Deduplicate
+before `split()`, for example keeping the most recently updated row:
+
+```python
+from pyspark.sql import Window, functions as F
+
+key = ["customer_nr", "ref_date"]
+latest_first = Window.partitionBy(*key).orderBy(F.col("updated_at").desc())
+has_null_key = F.col("customer_nr").isNull() | F.col("ref_date").isNull()
+
+deduped = (
+    df.withColumn("_rn", F.row_number().over(latest_first))
+    .filter((F.col("_rn") == 1) | has_null_key)
+    .drop("_rn")
+)
+valid, rejected = OrderContract().split(deduped)
+```
+
+`has_null_key` matters: a window puts all null keys in one group, so without it every such row
+but one would disappear before `split()` could reject it. The copies dropped here don't appear in
+`rejected`; write them out separately if you need to keep them.
 
 ## Strict contracts
 
