@@ -690,5 +690,6 @@ below changes in a breaking way without a major version bump.
 - Which rows end up in `sample_values` and in what order (always up to five), and how many Spark
   actions a validation runs.
 
-Until 1.0.0, minor releases may still break things; each break is called out in the CHANGELOG.
+Until 1.0.0, any release may still break things, patch releases included; each break is called
+out in the CHANGELOG. Pin the version you tested and read the CHANGELOG before upgrading.
 
