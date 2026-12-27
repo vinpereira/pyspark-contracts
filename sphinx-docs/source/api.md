@@ -8,6 +8,7 @@ Generated from the docstrings in `pyspark_contracts`.
 .. autoclass:: pyspark_contracts.Contract
    :members:
    :undoc-members:
+   :inherited-members:
    :show-inheritance:
 ```
 
@@ -43,6 +44,7 @@ Generated from the docstrings in `pyspark_contracts`.
 ```{eval-rst}
 .. autoclass:: pyspark_contracts.ContractSchema
    :members:
+   :inherited-members:
    :show-inheritance:
 ```
 
